@@ -32,6 +32,10 @@ const registerUserValidataion = [
         .withMessage("last name must be in string ")
         .notEmpty()
         .withMessage("last name is required"),
+    body("role")
+        .optional()
+        .isIn(['user', 'seller'])
+        .withMessage("Roll must be either 'user' or 'seller'"),
     respondWithValidationError
 ]
 const loginUserValidation = [

@@ -5,7 +5,7 @@ const redis = require("../db/redis")
 
 async function registerUser(req, res) {
   try {
-    const { username, email, fullName: { firstName, lastName }, password } = req.body;
+    const { username, email, fullName: { firstName, lastName }, password ,role} = req.body;
 
     const isUserExists = await userModel.findOne({
       //if username or email found in db then they return data
@@ -21,6 +21,7 @@ async function registerUser(req, res) {
       email,
       fullName: { firstName, lastName },
       password: hash,
+      role:role||"user"
     });
     const token = jwt.sign({
       id: user._id,
